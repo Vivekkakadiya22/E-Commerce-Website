@@ -1,0 +1,26 @@
+{% extends 'shop/basic.html' %}
+{% block title%}Payment status{%endblock%}
+
+{% block body%}
+<div class="container">
+    {{response}}
+    <div class="col my-4">
+
+        <h2>Payment status regarding your order Id {{response.ORDERID}}</h2>
+        {% if response.RESPCODE == '01' %}
+        ORDER SUCCESS
+        {% else %}
+        ORDER FAILURE
+        {% endif%}
+
+    </div>
+    <a href="/shop"><button class="btn btn-secondary">&#8592 GO BACK</button></a>
+</div>
+
+{%endblock%}
+
+{%block js%}
+<script>
+    localStorage.clear();
+</script>
+{% endblock %}

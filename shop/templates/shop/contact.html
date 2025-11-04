@@ -1,0 +1,39 @@
+{% extends 'shop/basic.html' %}
+
+{% block title%}Contact Us{%endblock%}
+
+{% block body%}
+<div class="container my-3">
+    <h3>Contact Us</h3>
+    <form action="/shop/contact/" method="POST">{%csrf_token%}
+    <div class="mb-3 mx-4">
+  <label for="formGroupExampleInput" class="form-label">Name</label>
+  <input type="text" class="form-control" id="formGroupExampleInput" name='name' placeholder="Enter your name" required>
+</div>
+<div class="mb-3 mx-4">
+  <label for="formGroupExampleInput2" class="form-label">Email</label>
+  <input type="text" class="form-control" id="formGroupExampleInput2" name='email' placeholder="Enter your email" required>
+</div>
+  <div class="mb-3 mx-4">
+  <label for="formGroupExampleInput2" class="form-label">Phone</label>
+  <input type="text" class="form-control" id="formGroupExampleInput3" name='phone' placeholder="Enter your Phone Number" required>
+</div>
+        <div class="mb-3 mx-4">
+  <label for="floatingTextarea" class="pb-2">How May We Help You?</label>
+  <textarea class="form-control" placeholder="" name='message' id="floatingTextarea" required></textarea>
+</div>
+        <button type="submit" class="btn btn-success mb-3 mx-4">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+{%block js%}
+
+{% if thanks %}
+<script>
+alert('Thanks for contact with us. Your inquiry id is {{ id }}. We will contact you as soon as possible.');
+document.location = "/shop";
+</script>
+{% endif %}
+
+{% endblock %}

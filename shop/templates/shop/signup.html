@@ -1,0 +1,57 @@
+{% extends 'shop/basic.html' %}
+
+{% block title%}Signup{%endblock%}
+{%block css%}
+<style>
+    .container
+    {
+        display : flex;
+        align-item: center;
+        justify-content: center;
+    }
+</style>
+{%endblock%}
+
+{% block body%}
+<div class="container my-2">
+    <h2>Enter the details below and complete sign up</h2>
+</div>
+<form action="/shop/signup/" method="post">{% csrf_token %}
+ <div class="container">
+  <div class="row g-3 w-50">
+    <div class="col-md-12">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" class="form-control" id="username" name="username" placeholder="Choose a unique username (Lowercase & alphanumeric)" required>
+    </div>
+  <div class="col-md-12">
+      <label for="fname" class="form-label">First Name</label>
+      <input type="text" class="form-control" id="fname" name="fname" placeholder="First Name" required>
+    </div>
+    <div class="col-md-12">
+      <label for="lname" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="lname" name="lname" placeholder="Last Name" required>
+    </div>
+    <div class="col-md-12">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+    </div>
+    <div class="col-md-12">
+      <label for="pwd1" class="form-label">Enter password</label>
+      <input type="text" class="form-control" id="pwd1" name="pwd1" placeholder="Enter your password" required>
+    </div>
+    <div class="col-md-12">
+      <label for="pwd2" class="form-label">Confirm Password</label>
+      <input type="text" class="form-control" id="pwd2" name="pwd2" placeholder="Confirm your password" required>
+    </div>
+    <div class="col-md-12">
+    <button type="submit" class="btn btn-outline-success">SignUp</button>
+          </div>
+</div>
+ </div>
+</form>
+</div>
+{%endblock%}
+
+{%block js%}
+
+{% endblock %}

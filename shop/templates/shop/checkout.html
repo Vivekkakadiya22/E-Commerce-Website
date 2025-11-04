@@ -1,0 +1,218 @@
+{% extends 'shop/basic.html' %}
+
+{% block title%}Checkout{%endblock%}
+{%block css%}
+<style>
+.modal.show {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 99999 !important;
+}
+
+
+.modal.show .modal-dialog {
+    transform: none !important;
+}
+
+
+.modal.show .modal-dialog .modal-content {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+
+.modal-backdrop.show {
+    z-index: 99998 !important;
+}
+
+</style>
+{%endblock%}
+
+{% block body%}
+<div class="container">
+   <div class="col my-4">
+       <h3>Review your cart item</h3>
+       <ul class="list-group my-2" id="items">
+</ul>
+       <div class="alert alert-secondary p-2 small" role="alert">Your card total is Rs.
+  <b><span id="totalprice"></span></b> Enter your detail below & place order. Thanks for using My Awesome Cart !
+</div>
+{% if user.is_authenticated %}
+   </div>
+    <div class="col my-4">
+        <h3>Enter Address & Other Details:</h3>
+        <form class="row g-3" method="post" action="/shop/checkout/">{% csrf_token %}
+  <div class="col-md-6">
+    <label for="inputtext4" class="form-label">Name</label>
+    <input type="text" class="form-control" id="inputtext4" name="name" placeholder="Enter your name" required>
+  </div>
+            <input type = "hidden" id="itemsjson" name="items">
+            <input type = "hidden" id="amount" name="amount">
+  <div class="col-md-6">
+    <label for="inputEmail4" class="form-label">Email</label>
+    <input type="email" class="form-control" id="inputEmail4" name="email" placeholder="Enter your Email" required>
+  </div>
+  <div class="col-12">
+    <label for="inputAddress" class="form-label">Address</label>
+    <input type="text" class="form-control" id="inputAddress" name="add1" placeholder="1234 Main St" required>
+  </div>
+  <div class="col-12">
+    <label for="inputAddress2" class="form-label">Address line 2</label>
+    <input type="text" class="form-control" id="inputAddress2" name="add2" placeholder="Apartment, studio, or floor">
+  </div>
+  <div class="col-md-4">
+    <label for="inputCity" class="form-label">City</label>
+    <input type="text" class="form-control" name="city" id="inputCity" required>
+  </div>
+    <div class="col-md-4">
+    <label for="inputstate" class="form-label">State</label>
+    <input type="text" class="form-control" name="state" id="inputstate" required>
+  </div>
+  <div class="col-md-4">
+    <label for="inputZip" class="form-label">Zip</label>
+    <input type="text" class="form-control" name="zip" id="inputZip" required>
+  </div>
+  <div class="col-4">
+    <label for="inputpn" class="form-label">Phone Number</label>
+    <input type="tel" class="form-control" name="p_no" id="inputpn" required>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Place Order</button>
+  </div>
+</form>
+    </div>
+</div>
+
+{%else%}
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="signupModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="{% url 'handlelogin' %}" method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" name="loginusername" id="username" placeholder="Enter Your Username" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginpwd" class="form-label">Password</label>
+            <input type="password" class="form-control" name="loginpwd" id="loginpwd" placeholder="Enter Your Password" required>
+          </div>
+          <button type="submit" class="btn btn-success">Login</button>
+            <p class="pt-2">Not a member ?</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal1">
+  SignUp
+</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="modal fade" id="signupModal1" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="signupModalLabel1">Sign Up</h5>
+        <button type="button" class="btn-close" id="customCloseX" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Signup Form -->
+        <form action="{% url 'signup' %}" method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" name="username" id="username1" placeholder="Choose a unique username (Lowercase & alphanumeric)" required>
+          </div>
+          <div class="mb-3">
+            <label for="fname" class="form-label">First Name</label>
+            <input type="text" class="form-control" name="fname" id="fname" placeholder="First Name" required>
+          </div>
+          <div class="mb-3">
+            <label for="lname" class="form-label">Last Name</label>
+            <input type="text" class="form-control" name="lname" id="lname" placeholder="Last Name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" id="email" placeholder="name@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="pwd11" class="form-label">Password</label>
+            <input type="password" class="form-control" name="pwd1" id="pwd11" placeholder="Enter your password" required>
+          </div>
+          <div class="mb-3">
+            <label for="pwd2" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" name="pwd2" id="pwd2" placeholder="Confirm your password" required>
+          </div>
+          <button type="submit" class="btn btn-success">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<h3>Signin Required To Place Order :- </h3>
+<h4>Please Done Singin Here</h4>
+<button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#signupModal">  Login
+</button>
+{%endif%}
+
+{% endblock %}
+
+{%block js%}
+<script>
+      if(localStorage.getItem('cart') == null)
+      {
+          var cart = {}
+      }
+      else
+      {
+          cart = JSON.parse(localStorage.getItem('cart'))
+
+      }
+      sum=0
+      total_price = 0
+      if($.isEmptyObject(cart))
+      {
+           myvar = '<p>Your cart is empty!</p>'
+              $('#items').append(myvar)
+      }
+      else {
+          for (var item in cart) {
+              let name = cart[item][1]
+              let qty = cart[item][0]
+              let price = cart[item][2]
+              total_price = total_price + (qty * price)
+              sum = sum + qty
+              myvar = `<li class="list-group-item d-flex justify-content-between align-items-center">
+    ${name}
+    <span class="badge text-dark">${qty}</span>
+  </li>`
+
+              $('#items').append(myvar)
+          }
+      }
+      document.getElementById('cart').innerHTML = sum;
+      document.getElementById('totalprice').innerHTML = total_price;
+      $('#itemsjson').val(JSON.stringify(cart))
+      $('#amount').val($('#totalprice').html())
+      $('#customCloseX').on('click', function()
+       {
+       $('#signupModal1').modal('hide');
+    })
+</script>
+
+{% if thank %}
+<script>
+alert('Thanks for ordering with us. Your order id is {{ id }}. Note down that and use it to track order.');
+localStorage.clear();
+document.location = "/shop";
+</script>
+{% endif %}
+
+{%endblock%}
